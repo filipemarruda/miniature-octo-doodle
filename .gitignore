@@ -1,2 +1,4 @@
 .vscode
 node_modules
+# Local SQLite database created at runtime
+*.db
