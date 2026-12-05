@@ -1,0 +1,26 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # The repo has no package-lock.json, so use npm install instead of npm ci.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run Jest
+        run: npx jest --ci
